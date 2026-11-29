@@ -51,6 +51,7 @@ public class RPC
     static String imageNameCustomMutliplayer;
 
     static String largeImageKey;
+    static String menuSmallImageKey;
 
     static String customDimensionName = ""; //default value
 
@@ -79,7 +80,6 @@ public class RPC
     private static volatile boolean disconnected = false;
     private static long startTime;
 
-    //to do, fix this
     public static void start() {
         if(!PhaseDiscordConfig.discordEnable)
         {
@@ -96,102 +96,85 @@ public class RPC
             {
                 usingDefaultAppID = false;
             }
-            ipcClient = new IPCClient(finalAppID);
-
-            ipcClient.setListener(new IPCListener() {
-                @Override
-                public void onPacketSent(IPCClient ipcClient, Packet packet) {
-
-                }
-
-                @Override
-                public void onPacketReceived(IPCClient ipcClient, Packet packet) {
-
-                }
-
-                @Override
-                public void onActivityJoin(IPCClient ipcClient, String s) {
-
-                }
-
-                @Override
-                public void onActivitySpectate(IPCClient ipcClient, String s) {
-
-                }
-
-                @Override
-                public void onActivityJoinRequest(IPCClient ipcClient, String s, User user) {
-
-                }
-
-                @Override
-                public void onReady(IPCClient ipcClient) {
-                    ready = true;
-                }
-
-                @Override
-                public void onClose(IPCClient ipcClient, JsonObject jsonObject) {
-
-                }
-
-                @Override
-                public void onDisconnect(IPCClient ipcClient, Throwable throwable) {
-
-                }
-            });
-
-            try
-            {
-                ipcClient.connect();
-                startTime = System.currentTimeMillis()/1000L;
-            } catch (NoDiscordClientException e) {
-                LOGGER.error("failed to connect to discord", e);
-            }
-
+            startTime = System.currentTimeMillis() / 1000L;
             while(!Thread.currentThread().isInterrupted())
             {
+                ready = false;
+                disconnected = false;
+                ipcClient = new IPCClient(finalAppID);
+                ipcClient.setListener(createListener());
+
                 try
                 {
-                    if(ready)
+                    ipcClient.connect();
+                } catch (Exception e)
+                {
+                    LOGGER.warn("Couldn't connect to Discord, trying again in a minute");
+                    try
                     {
-                        imageNameOverworldSingleplayer = PhaseDiscordConfig.advancedModeOverworldPicSingle;
-                        imageNameNetherSingleplayer = PhaseDiscordConfig.advancedModeNetherPicSingle;
-                        imageNameEndSingleplayer = PhaseDiscordConfig.advancedModeEndPicSingle;
-                        imageNameCustomSingleplayer = PhaseDiscordConfig.advancedModeCustomPicSingle;
-
-                        imageNameOverworldMutliplayer = PhaseDiscordConfig.advancedModeOverworldPicMult;
-                        imageNameNetherMutliplayer = PhaseDiscordConfig.advancedModeNetherPicMult;
-                        imageNameEndMutliplayer = PhaseDiscordConfig.advancedModeEndPicMult;
-                        imageNameCustomMutliplayer = PhaseDiscordConfig.advancedModeCustomPicMult;
-
-                        largeImageKey = PhaseDiscordConfig.advancedModeLargePic;
-
-                        RichPresence.Builder builder = new RichPresence.Builder();
-                        builder.setActivityType(ActivityType.Playing).setStartTimestamp(startTime);
-
-                        if(client.isLocalServer()) //singleplayer presence
-                        {
-                            singleplayerMainPresenceLogic(builder);
-                        }
-                        else if(client.getCurrentServer() != null) //multiplayer presence
-                        {
-                            multiplayerMainPresenceLogic(builder);
-                        }
-                        else //main menu presence
-                        {
-                            mainMenuMainPresenceLogic(builder);
-                        }
-
-                        ipcClient.sendRichPresence(builder.build());
+                        Thread.sleep(60000);
+                    } catch (InterruptedException e1)
+                    {
+                        Thread.currentThread().interrupt();
                     }
-                    Thread.sleep(PhaseDiscordConfig.discordRichPresenceUpdateRate);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                } catch (Exception e) {
-                    LOGGER.error("failed to update discord presence", e);
+                    continue;
+                }
+
+                while(!Thread.currentThread().isInterrupted() && !disconnected)
+                {
+                    try
+                    {
+                        if(ready)
+                        {
+                            imageNameOverworldSingleplayer = PhaseDiscordConfig.advancedModeOverworldPicSingle;
+                            imageNameNetherSingleplayer = PhaseDiscordConfig.advancedModeNetherPicSingle;
+                            imageNameEndSingleplayer = PhaseDiscordConfig.advancedModeEndPicSingle;
+                            imageNameCustomSingleplayer = PhaseDiscordConfig.advancedModeCustomPicSingle;
+
+                            imageNameOverworldMutliplayer = PhaseDiscordConfig.advancedModeOverworldPicMult;
+                            imageNameNetherMutliplayer = PhaseDiscordConfig.advancedModeNetherPicMult;
+                            imageNameEndMutliplayer = PhaseDiscordConfig.advancedModeEndPicMult;
+                            imageNameCustomMutliplayer = PhaseDiscordConfig.advancedModeCustomPicMult;
+
+                            largeImageKey = PhaseDiscordConfig.advancedModeLargePic;
+                            menuSmallImageKey = PhaseDiscordConfig.advancedModeMenuSmallImage;
+
+                            RichPresence.Builder builder = new RichPresence.Builder();
+                            builder.setActivityType(ActivityType.Playing).setStartTimestamp(startTime);
+
+                            if(client.isLocalServer()) //singleplayer presence
+                            {
+                                singleplayerMainPresenceLogic(builder);
+                            }
+                            else if(client.getCurrentServer() != null) //multiplayer presence
+                            {
+                                multiplayerMainPresenceLogic(builder);
+                            }
+                            else //main menu presence
+                            {
+                                mainMenuMainPresenceLogic(builder);
+                            }
+
+                            ipcClient.sendRichPresence(builder.build());
+                        }
+                        Thread.sleep(PhaseDiscordConfig.discordRichPresenceUpdateRate);
+                    } catch (InterruptedException e)
+                    {
+                        Thread.currentThread().interrupt();
+                    } catch (Exception e)
+                    {
+                        LOGGER.error("failed to update discord rich presence", e);
+                    }
+                }
+
+                try
+                {
+                    ipcClient.close();
+                } catch (Exception ignored)
+                {
+                    //empty!
                 }
             }
-            ipcClient.close();
         });
         discordThread.setDaemon(true);
         discordThread.start();
@@ -816,6 +799,15 @@ public class RPC
         else
         {
             builder.setDetails(Component.translatable("phases-discord-rich-presence.midnightconfig.advancedModeMainMenuTextTextField").getString());
+        }
+
+        if(PhaseDiscordConfig.advancedModeShowPlayerHeadUser)
+        {
+            updatePlayerHead(builder);
+        }
+        else
+        {
+            updateSmallImageAdvancedMode(PhaseDiscordConfig.advancedModeMenuSmallImage, builder, false, "");
         }
 
         builder.setState(PhaseDiscordConfig.advancedModeMainMenuState);

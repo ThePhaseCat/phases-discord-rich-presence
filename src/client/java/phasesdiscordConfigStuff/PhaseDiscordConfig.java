@@ -82,6 +82,7 @@ public class PhaseDiscordConfig extends MidnightConfig
     @Comment(category = ADVANCED) public static Comment advancedModeMultiplayerKeyDetail;
 
     @Entry(category = ADVANCED) public static String advancedModeLargePic = "base";
+    @Entry(category = ADVANCED) public static String advancedModeMenuSmallImage = "creeper_icon";
 
     @Entry(category = ADVANCED) public static String advancedModeOverworldPicSingle = "overworld";
     @Entry(category = ADVANCED) public static String advancedModeNetherPicSingle = "nether";
