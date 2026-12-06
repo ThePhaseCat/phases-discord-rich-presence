@@ -23,14 +23,16 @@
   "phases-discord-rich-presence.midnightconfig.text2": "高级设置（请对这些选项*非常*细心！）",
   "phases-discord-rich-presence.midnightconfig.enableAdvancedMode": "启用高级模式",
   "phases-discord-rich-presence.midnightconfig.enableAdvancedMode.tooltip": "切换高级模式，允许对 Discord Rich Presence 进行更多自定义和控制。 \n （这将覆盖上面的所有基本设置）",
-  "phases-discord-rich-presence.midnightconfig.advanceExplain": "输入“%”后跟一个 ID，它会被替换为相应的文本！请注意，serverip 和 playercount 仅在多人模式下有效。",
-  "phases-discord-rich-presence.midnightconfig.advanceExplain2": "%item - 物品名称, %serverip - 服务器IP, %playercount - 玩家数量",
+  "phases-discord-rich-presence.midnightconfig.advanceExplain": "输入“%”后跟一个 ID，它会被替换为相应的文本！请注意，serverip, servername, 和 playercount 仅在多人模式下有效。",
+  "phases-discord-rich-presence.midnightconfig.advanceExplain2": "%item - 物品名称，%serverip - 服务器 IP，%servername - 服务器名称（即添加到服务器列表时显示的名称），%playercount - 玩家数量",
+
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeDetail": "Presence 详情 - 不手持物品",
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeDetail.tooltip": "当您未手持物品时的Presence详细信息文本",
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeDetailTextField": "正在玩 Minecraft",
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeDetailWhenHoldingItem": "Presence 详情 - 手持物品",
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeDetailWhenHoldingItem.tooltip": "当您手持物品时的Presence详细信息文本 ",
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeDetailWhenHoldingItemTextField": "拿着 %item",
+
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeStateMultiplayer": "Presence 状态 - 多人游戏",
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeStateMultiplayer.tooltip": "多人游戏时的状态文本",
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeStateMultiplayerTextField": "正在 %serverip 内与 %playercount 位玩家一起玩",
@@ -49,8 +51,10 @@
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeStateSingleplayerPause": "Presence 状态 - 单人游戏已暂停",
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeStateSingleplayerPause.tooltip": "当你游玩单人游戏并且将游戏暂停时的Presence状态文本",
   "phases-discord-rich-presence.midnightconfig.mainAdvancedModeStateSingleplayerPauseTextField": "正在单人游戏 - 已暂停",
+
   "phases-discord-rich-presence.midnightconfig.advancedModeMainMenuState": "主菜单存在状态",
   "phases-discord-rich-presence.midnightconfig.advancedModeMainMenuState.tooltip": "进入主菜单时的状态文本",
+
   "phases-discord-rich-presence.midnightconfig.advancedModeDimensionOverworld": "Presence 小图片文本 - 主世界",
   "phases-discord-rich-presence.midnightconfig.advancedModeDimensionOverworld.tooltip": "更改当你在主世界时 Presence 中小图像的悬停文本",
   "phases-discord-rich-presence.midnightconfig.advancedModeDimensionOverworldTextField": "位于主世界",
@@ -92,14 +96,16 @@
 
   "phases-discord-rich-presence.midnightconfig.advancedModeLargePic": "Presence 大图像",
   "phases-discord-rich-presence.midnightconfig.advancedModeLargePic.tooltip": "更改 Presence 中的大图像。它必须是上面列出的键之一。",
+  "phases-discord-rich-presence.midnightconfig.advancedModeMenuSmallImage": "Presence 小尺寸主菜单图片",
+  "phases-discord-rich-presence.midnightconfig.advancedModeMenuSmallImage.tooltip": "在菜单界面时，更改“状态”（Presence）中的小图标。该图标必须是上述列表中指定的键值之一。仅在“显示玩家头像及用户名”功能关闭时才会显示。",
   "phases-discord-rich-presence.midnightconfig.advancedModeOverworldPicDetail": "主世界图像键: \n overworld, mountain, swamp, blankplains, caveoverlookview, mountainview",
   "phases-discord-rich-presence.midnightconfig.advancedModeOverworldPicDetail2": "pale_garden1, pale_garden2, pale_garden3 shaders1, shaders2, trial_chamber, polar_bear, savanna, savanna_plateau, spring1, spring2, nautilus1, nautilus2, nautilus3, spear1",
   "phases-discord-rich-presence.midnightconfig.advancedModeOverworldPicDetail3": "vibrant_visuals1, vibrant_visuals2, deep_dark1, deep_dark2, lush_cave, dripstone_cave, happy_ghast1, coppergolem1, coppergolem2, coppergolem3, coppergolem4",
   "phases-discord-rich-presence.midnightconfig.advancedModeOverworldPicDetail4": "baby_overworld1, baby_overworld2, baby_overworld3, baby_fish, sulfur_cube1, sulfur_cube2, sulfur_cave1, sulfur_cave2, sulfur_cave3",
-  "phases-discord-rich-presence.midnightconfig.advancedModeOverworldPicDetail5": "dappled1, dappled2, dappled3, dappled4, dappled5, cushion1, cushion2",
+  "phases-discord-rich-presence.midnightconfig.advancedModeOverworldPicDetail5": "dappled1, dappled2, dappled3, dappled4, dappled5, cushion1, cushion2, icecave1, icecave2, icecave3, icecave4, frostbite1, frostbite2, frostbite3",
   "phases-discord-rich-presence.midnightconfig.advancedModeNetherPicDetail": "下界图像键: \n nether, nether2, nether3, nethercool, baby_nether1, baby_nether2",
   "phases-discord-rich-presence.midnightconfig.advancedModeEndPicDetail": "末地图像键: \n the_end, end2, end3, actualendbg",
-  "phases-discord-rich-presence.midnightconfig.advancedModeOtherPicDetail": "其他图像键: \n void, base, base_old, creeper_icon, fallback, pack",
+  "phases-discord-rich-presence.midnightconfig.advancedModeOtherPicDetail": "其他图像键: \n tinytakeover, chaoscubed, wildernessbound, deepfreeze, void, base, base_old, creeper_icon, fallback, pack",
 
   "phases-discord-rich-presence.midnightconfig.advancedModeMultiplayerKeyDetail": "在多人游戏图像键选项中输入“服务器”作为图像键，即可显示服务器图标！",
   "phases-discord-rich-presence.midnightconfig.advancedModeShowPlayerHeadUser": "在场时显示玩家头像和用户名",
