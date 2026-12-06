@@ -60,9 +60,6 @@ dependencies {
 	//include(implementation ('club.minnced:discord-rpc-release:v3.3.0'))
 	//include(implementation("com.github.MinnDevelopment:java-discord-rpc:v2.0.2"))
 
-	//new discord rpc
-    include(implementation('com.github.JnCrMx:discord-game-sdk4j:mommy-SNAPSHOT'))
-
 	//include(implementation('com.jagrosh:DiscordIPC:LATEST'))
 
 	//modImplementation include ("maven.modrinth:midnightlib:${project.midnightlib_version}")
@@ -70,6 +67,8 @@ dependencies {
 
 	// ModMenu is optional, but it's a nice to have for quality of life.
 	modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	include(implementation('io.github.CDAGaming:DiscordIPC:0.10.2'))
 }
 
 processResources {
