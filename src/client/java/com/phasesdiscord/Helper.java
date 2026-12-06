@@ -28,9 +28,11 @@ public class Helper {
             "baby_overworld1", "baby_overworld2", "baby_overworld3", "baby_nether1", "baby_nether2", "baby_fish",
             "sulfur_cube1", "sulfur_cube2", "sulfur_cave1", "sulfur_cave2", "sulfur_cave3",
             "dappled1", "dappled2", "dappled3", "dappled4", "dappled5", "cushion1", "cushion2",
+            "icecave1", "icecave2", "icecave3", "icecave4", "frostbite1", "frostbite2", "frostbite3",
             "nether", "nether2", "nether3", "nethercool",
             "the_end", "end2", "end3", "actualendbg",
-            "void", "base", "base_old", "creeper_icon", "fallback", "pack"
+            "void", "base", "base_old", "creeper_icon", "fallback", "pack",
+            "chaoscubed", "deepfreeze", "tinytakeover", "wildernessbound"
     };
 
     //updates player head, adopted from the Fabric-DiscordRPC repo (https://github.com/larroxtv/Fabric-DiscordRPC)
