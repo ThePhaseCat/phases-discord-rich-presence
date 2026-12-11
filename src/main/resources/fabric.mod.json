@@ -8,7 +8,7 @@
 		"ThePhaseCat"
 	],
 	"contact": {
-		"homepage": "https://github.com/ThePhaseCat/phases-discord-rich-presence",
+		"homepage": "https://discord.gg/NQnTpWVJZG",
 		"sources": "https://github.com/ThePhaseCat/phases-discord-rich-presence"
 	},
 	"license": "MIT",
@@ -26,8 +26,8 @@
 		]
 	},
 	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": ">=26.3-rc.3",
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.4",
 		"java": ">=25",
 		"fabric-api": "*"
 	},

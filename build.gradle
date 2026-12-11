@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+	id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
 	id 'maven-publish'
 }
 
@@ -61,9 +61,6 @@ dependencies {
 	//include(implementation ('club.minnced:discord-rpc-release:v3.3.0'))
 	//include(implementation("com.github.MinnDevelopment:java-discord-rpc:v2.0.2"))
 
-	//new discord rpc
-	include(implementation('com.github.JnCrMx:discord-game-sdk4j:v1.0.0'))
-
 	//include(implementation('com.jagrosh:DiscordIPC:LATEST'))
 
 	//modImplementation include ("maven.modrinth:midnightlib:${project.midnightlib_version}")
@@ -72,6 +69,8 @@ dependencies {
 
 	// ModMenu is optional, but it's a nice to have for quality of life.
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	include(implementation('io.github.CDAGaming:DiscordIPC:0.10.2'))
 }
 
 processResources {
