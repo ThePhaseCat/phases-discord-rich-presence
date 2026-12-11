@@ -49,7 +49,7 @@ public class PhaseDiscordClient implements ClientModInitializer {
 
                         advancedModeMainMenuText = Component.translatableWithFallback("phases-discord-rich-presence.midnightconfig.advancedModeMainMenuTextTextField", "Main Menu").getString();
 
-                        MidnightConfig.init(ModID, PhaseDiscordConfig.class);
+                        MidnightConfig.register(ModID, PhaseDiscordConfig.class);
                         try {
                             Class.forName("com.terraformersmc.modmenu.api.ModMenuApi");
                             configScreenFactory = parent -> MidnightConfig.getScreen(parent, ModID);
