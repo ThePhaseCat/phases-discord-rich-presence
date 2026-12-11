@@ -2,13 +2,17 @@
 
 A mod that adds simple and light Discord Rich Presence into Minecraft!
 
+[![modrinth](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/modrinth_64h.png)](https://modrinth.com/mod/phases-discord-rich-presence)
+[![curseforge](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/curseforge_64h.png)](https://www.curseforge.com/minecraft/mc-mods/phases-discord-rich-presence)
+
 # Requirements
 Minecraft `1.21.1, 1.21.11, 26.1, 26.2, 26.3, 26.4`
-
 
 Fabric Loader `>=0.16.14`
 
 Fabric API `>=0.127.0`
+
+*There are compatibility issues currently with Linux flatpak installations. I have fixes for this in the works but they will take time. Just an FYI*
 
 # How to use
 
