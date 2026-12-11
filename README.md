@@ -12,8 +12,6 @@ Fabric Loader `>=0.16.14`
 
 Fabric API `>=0.127.0`
 
-*There are compatibility issues currently with Linux flatpak installations. I have fixes for this in the works but they will take time. Just an FYI*
-
 # How to use
 
 To start, simply have Discord open, either in the background or on your desktop and as long as the config is set to be turned on, then you should see Discord Rich Presence using this mod!
