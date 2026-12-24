@@ -69,6 +69,11 @@ dependencies {
 	modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
 	include(implementation('io.github.CDAGaming:DiscordIPC:0.10.2'))
+
+	//for linux ahhhhhh
+	include(implementation('com.kohlschutter.junixsocket:junixsocket-common:2.10.1'))
+	include(implementation('com.kohlschutter.junixsocket:junixsocket-native-common:2.10.1'))
+	include(implementation('net.lenni0451:Reflect:1.4.0'))
 }
 
 processResources {

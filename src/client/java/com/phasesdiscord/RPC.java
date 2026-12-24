@@ -87,6 +87,10 @@ public class RPC
                         Thread.currentThread().interrupt();
                     }
                     continue;
+                } catch (LinkageError e)
+                {
+                    LOGGER.error("oh jeez something really bad happened here huh", e);
+                    return;
                 }
 
                 while(!Thread.currentThread().isInterrupted() && !disconnected)
